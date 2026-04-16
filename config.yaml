@@ -1,0 +1,44 @@
+log_dir: ./logs
+
+data:
+  data_path: "/home/longth/projects/translation/__data__/mrT_dataset_all"
+  lang_pairs:
+    - ["vi_VN", "ru_RU"]
+    - ["vi_VN", "zh_CN"]
+    - ["vi_VN", "ja_XX"]
+    - ["vi_VN", "ko_KR"]
+    - ["vi_VN", "es_XX"]
+    - ["vi_VN", "fr_XX"]
+    - ["vi_VN", "en_XX"]
+  lang_pairs_probs:
+    - 2.5
+    - 2.5
+    - 1.5
+    - 1.5
+    - 0.7
+    - 0.7
+    - 0.6
+  max_length: &max_length 256
+  truncation: true
+  capitalize_prob: 0.3
+  batch_size: 20
+  seed: 42
+  train_ratio: 1.0
+  val_ratio: 1.0
+
+model:
+  pretrained: /home/longth/projects/translation/__weights__/mbart50_vi2efjks_v1
+  # ckpt_path: /home/longth/projects/translation/__train__/logs/checkpoints/version_0/last.ckpt
+  lr: 0.00007
+  # weight_decay: 0.01
+
+trainer:
+  devices: 4
+  max_epochs: 10
+  gradient_clip_val: 1.3
+  val_check_interval: 0.25
+  log_every_n_steps: 400
+  accumulate_grad_batches: 16
+  precision: "bf16-mixed"
+  num_sanity_val_steps: 0
+  inference_mode: false

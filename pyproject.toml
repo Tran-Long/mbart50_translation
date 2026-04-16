@@ -1,0 +1,15 @@
+[project]
+name = "translation"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "datasets>=4.8.4",
+    "lightning==2.6.0",
+    "lightning-utilities==0.14.0",
+    "tensorboard>=2.20.0",
+    "torch==2.7.0",
+    "torchmetrics[text]>=1.8.2",
+    "transformers==4.57.3",
+]
